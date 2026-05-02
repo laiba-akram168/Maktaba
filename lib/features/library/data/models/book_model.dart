@@ -36,6 +36,10 @@ class BookModel extends HiveObject {
   int? userRating; // 1-5
   @HiveField(15)
   String? notes;
+  @HiveField(16)
+  final String? language;
+  @HiveField(17)
+  final String? thumbnailUrl;
 
   BookModel({
     required this.id,
@@ -54,6 +58,8 @@ class BookModel extends HiveObject {
     this.moods = const [],
     this.userRating,
     this.notes,
+    this.language,
+    this.thumbnailUrl,
   });
 
   double get progress => totalPages > 0 ? currentPage / totalPages : 0.0;
@@ -83,5 +89,7 @@ class BookModel extends HiveObject {
         moods: moods,
         userRating: userRating ?? this.userRating,
         notes: notes ?? this.notes,
+        language: language ?? this.language,
+        thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
       );
 }

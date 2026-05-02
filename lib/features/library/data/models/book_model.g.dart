@@ -33,13 +33,15 @@ class BookModelAdapter extends TypeAdapter<BookModel> {
       moods: (fields[13] as List).cast<String>(),
       userRating: fields[14] as int?,
       notes: fields[15] as String?,
+      language: fields[16] as String?,
+      thumbnailUrl: fields[17] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, BookModel obj) {
     writer
-      ..writeByte(16)
+      ..writeByte(18)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -71,7 +73,11 @@ class BookModelAdapter extends TypeAdapter<BookModel> {
       ..writeByte(14)
       ..write(obj.userRating)
       ..writeByte(15)
-      ..write(obj.notes);
+      ..write(obj.notes)
+      ..writeByte(16)
+      ..write(obj.language)
+      ..writeByte(17)
+      ..write(obj.thumbnailUrl);
   }
 
   @override
